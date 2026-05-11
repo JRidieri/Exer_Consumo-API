@@ -1,0 +1,177 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "CEP e Clima",
+  "dateExported": "2026-05-11T01:10:00.000Z",
+  "version": "1.1",
+  "folders": [],
+  "requests": [
+    {
+      "_id": "req-cep-valido",
+      "colId": "col-cep-clima",
+      "containerId": "",
+      "name": "CEP valido",
+      "url": "{{baseUrl}}/cep/01001000",
+      "method": "GET",
+      "sortNum": 10000,
+      "created": "2026-05-11T01:10:00.000Z",
+      "modified": "2026-05-11T01:10:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.cep",
+          "action": "equal",
+          "value": "01001-000"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.enderecoFormatado",
+          "action": "contains",
+          "value": "São Paulo"
+        }
+      ]
+    },
+    {
+      "_id": "req-cep-inexistente",
+      "colId": "col-cep-clima",
+      "containerId": "",
+      "name": "CEP inexistente",
+      "url": "{{baseUrl}}/cep/00000000",
+      "method": "GET",
+      "sortNum": 20000,
+      "created": "2026-05-11T01:10:00.000Z",
+      "modified": "2026-05-11T01:10:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.erro",
+          "action": "equal",
+          "value": "CEP nao encontrado."
+        }
+      ]
+    },
+    {
+      "_id": "req-cep-malformatado",
+      "colId": "col-cep-clima",
+      "containerId": "",
+      "name": "CEP mal formatado",
+      "url": "{{baseUrl}}/cep/abc",
+      "method": "GET",
+      "sortNum": 30000,
+      "created": "2026-05-11T01:10:00.000Z",
+      "modified": "2026-05-11T01:10:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.erro",
+          "action": "contains",
+          "value": "CEP invalido"
+        }
+      ]
+    },
+    {
+      "_id": "req-clima-valido",
+      "colId": "col-cep-clima",
+      "containerId": "",
+      "name": "Clima cidade valida",
+      "url": "{{baseUrl}}/clima/Sao%20Paulo",
+      "method": "GET",
+      "sortNum": 40000,
+      "created": "2026-05-11T01:10:00.000Z",
+      "modified": "2026-05-11T01:10:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "action": "equal",
+          "value": "200"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.temperaturaC",
+          "action": "istype",
+          "value": "number"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.condicao",
+          "action": "istype",
+          "value": "string"
+        }
+      ]
+    },
+    {
+      "_id": "req-clima-inexistente",
+      "colId": "col-cep-clima",
+      "containerId": "",
+      "name": "Clima cidade inexistente",
+      "url": "{{baseUrl}}/clima/asdlfkjasdlfkj",
+      "method": "GET",
+      "sortNum": 50000,
+      "created": "2026-05-11T01:10:00.000Z",
+      "modified": "2026-05-11T01:10:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "action": "equal",
+          "value": "404"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.erro",
+          "action": "equal",
+          "value": "Cidade nao encontrada."
+        }
+      ]
+    },
+    {
+      "_id": "req-clima-malformatado",
+      "colId": "col-cep-clima",
+      "containerId": "",
+      "name": "Clima cidade mal formatada",
+      "url": "{{baseUrl}}/clima/@@@",
+      "method": "GET",
+      "sortNum": 60000,
+      "created": "2026-05-11T01:10:00.000Z",
+      "modified": "2026-05-11T01:10:00.000Z",
+      "headers": [],
+      "params": [],
+      "tests": [
+        {
+          "type": "res-code",
+          "action": "equal",
+          "value": "400"
+        },
+        {
+          "type": "json-query",
+          "custom": "json.erro",
+          "action": "contains",
+          "value": "Cidade invalida"
+        }
+      ]
+    }
+  ]
+}
